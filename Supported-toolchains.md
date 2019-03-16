@@ -235,7 +235,7 @@ information on how to configure this can be found [here][basic-project-conanfile
 [basic-project-clang-tidy]:     https://www.cjdb.com.au/404.html
 [basic-project-conanfile]:      https://www.cjdb.com.au/404.html
 [basic-project-conan-profiles]: https://www.cjdb.com.au/404.html
-[basic-project-configure-ci]:   https://www.cjdb.com.au/404.html
+[basic-project-configure-ci]:   https://github.com/cjdb/basic_project/wiki/Configuring-Continuous-Integration
 [basic-project-options]:        https://github.com/cjdb/basic_project/wiki/CMake-Options
 [basic-project-sanitisers]:     https://www.cjdb.com.au/404.html
 
