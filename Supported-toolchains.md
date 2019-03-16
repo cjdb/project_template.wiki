@@ -4,11 +4,9 @@ their periphery at a high level. More details can be found on individual pages.
 1. Package manager
 2. Build system
 3. Compilers and Standard Libraries
-   1. GNU
-   2. LLVM
-   3. MSVC
-   4. MSYS2
-   5. clang-cl
+   1. MSVC
+   2. MSYS2
+   3. clang-cl
 4. Linkers
 5. Code coverage
 6. Compile-time analysis
