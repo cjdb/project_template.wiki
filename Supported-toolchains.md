@@ -10,6 +10,8 @@ their periphery at a high level. More details can be found on individual pages.
 4. Linkers
 5. Code coverage
 6. Compile-time analysis
+   1. Static analysis
+   2. Linting
 7. Run-time analysis
 8. Code formatting
 9. Continuous integration
@@ -23,9 +25,9 @@ it can be installed][install-conan].
 
 # Build system
 
-`basic_project` uses [CMake] version at least 3.13 as a [build system][buildsystem] generator.
-Kitware publish the [latest release] of CMake on their website for downloading, or you can install
-the latest version of CMake using Python's package manager, pip:
+`basic_project` uses [CMake][cmake-intro] version at least 3.13 as a [build system][wiki-build-system]
+generator. Kitware publish the [latest release] of CMake on their website for downloading, or you
+can install the latest version of CMake using Python's package manager, pip:
 
 ```bash
 python3 -m pip install cmake --user
@@ -41,7 +43,7 @@ they support.
       <th>Compiler</th>
       <th><a href="https://gcc.gnu.org/onlinedocs/libstdc++/faq.html#faq.what">libstdc++-6</a></th>
       <th><a href="https://libcxx.llvm.org/">libc++</a></th>
-      <th><a href="https://libcxx.llvm.org/">libc++</a> with MemorySanitizer</th>
+      <th><a href="https://libcxx.llvm.org/">libc++</a> instrumented with MemorySanitizer</th>
    </tr>
    <tr>
       <td>GCC 5</td>
@@ -117,100 +119,164 @@ they support.
    </tr>
 </table>
 
+Information on how to customise these default profiles (e.g. to support libc++ linking against
+libstdc++-6) can be found on the [customising conan profiles page][basic-project-conan-profiles].
+
 ## MSVC
 
 `basic_project` theoretically supports [MSVC] 2017 and MSVC 2019. No testing has been made present.
+There is currently a heavy bias toward tools that target GCC and LLVM toolchains. This will
+eventually change.
 
 ## MSYS2
 
-The 'supported' ABI is libstdc++-6 with [Structured Execption Handling][seh] and [POSIX
-threads][pthread].
+The 'supported' ABI is libstdc++-6 with [Structured Execption Handling][wiki-seh] and
+[POSIX threads][wiki-pthread].
 
 No testing has been made present, and testing this is a lower priority than testing MSVC.
 
 ## clang-cl
 
-`basic_project` intends to eventually offer support for [clang-cl]. Integrating support is an even
-lower priority than testing MSYS2 at present.
+`basic_project` intends to eventually offer support for [clang-cl][llvm-clang-cl]. Integrating
+support is an even lower priority than testing MSYS2 at present.
 
 # Linkers
 
-`basic_project` turns on [link-time optimisation][lto] when compiling in release modes by default.
-As a result, your toolchain must support LTO in some fashion. When using a Unix-based system, both
-[LLD] and recent versions of [gold] support LTO. Both supported versions of MSVC also support LTO.
+`basic_project` turns on [link-time optimisation][llvm-lto] when compiling in release modes by
+default. As a result, your toolchain must support LTO in some fashion. When using a Unix-based
+system, both [LLD][llvm-lld] and recent versions of [gold][wiki-gold] support LTO. Both supported
+versions of MSVC also support LTO.
 
 # Code coverage
 
-`basic_project` supports both [gcov] and LLVM [source-based code coverage][llvmsbcc].
+`basic_project` supports three forms of code coverage:
+
+* [gcov][gnu-gcov] (GCC and LLVM)
+* [SanitizerCoverage][sanitizer-coverage] (LLVM only)
+* LLVM [source-based code coverage][llvmsbcc] (LLVM only)
+
+The [`basic_project` options page][basic-project-options] details how to enable and disable code
+coverage.
 
 # Compile-time analysis
 
-`basic_project` integrates [clang-tidy] into the build process. When you compile your program,
-clang-tidy is run. If any problems are identified, then the build will fail. The
-[clang-tidy checks][checks] page documents all of the checks that are enabled by default.
+## Static analysis
+
+`basic_project` does not yet offer support for deep static analysis.
+
+## Linting
+
+### clang-tidy
+
+`basic_project` integrates [clang-tidy][llvm-clang-tidy] into the build process. When you compile
+your program, clang-tidy is run. If any problems are identified, then the build will fail.
+
+The [`basic_project` options page][basic-project-options] details how to enable and disable
+clang-tidy.
+
+The [clang-tidy checks page][basic-project-clang-tidy] documents all of the checks that are enabled
+by default.
 
 # Run-time analysis
 
 Assuming that you have the required libraries installed, `basic_project` supports many LLVM
 sanitisers, including:
 
-* [AddressSanitizer]
-* [ThreadSanitizer]
-* [MemorySanitizer]
-* [UndefinedBehaviorSanitizer]
-* [DataFlowSanitizer]
-* [LeakSanitizer]
-* [ControlFlowIntegrity]
-* [SafeStack]
-* [ShadowCallStack]
+* [AddressSanitizer][sanitizer-address]
+* [ThreadSanitizer][sanitizer-thread]
+* [MemorySanitizer][sanitizer-memory]
+* [UndefinedBehaviorSanitizer][sanitizer-undefined]
+* [DataFlowSanitizer][sanitizer-data-flow]
+* [LeakSanitizer][sanitizer-leak]
+* [SanitizerCoverage][sanitizer-coverage]
+* [ControlFlowIntegrity][sanitizer-control-flow]
+* [SafeStack][sanitizer-safe-stack]
+* [ShadowCallStack][sanitizer-shadow-call-stack]
 
-To enable an effective subset of sanitisers, please read the [working with sanitisers][wws] page.
+To enable an effective subset of sanitisers, please read the [working with
+sanitisers][basic-project-sanitisers] page.
 
 # Code formatting
 
-`basic_project` provides a `.clang-format` file that can immediately be used with [clang-format] 8
-and later. There is also a pre-push [Git hook][hook] that can prevent pushing to a remote unless the
-code is formatted according to the prescribed style.
+`basic_project` provides a `.clang-format` file that can immediately be used with
+[clang-format][llvm-clang-format] 8 and later. There is also a pre-push [Git hook][git-hook] that
+can prevent pushing to a remote unless the code is formatted according to the prescribed style.
+
+The [clang-format configfuration page][basic-project-clang-format] goes into detail about the
+default rules, and which rules require specific versions of LLVM.
 
 # Continuous integration
 
-TODO
+`basic_project` uses [Cirrus CI][cirrus-intro] for [continuous integration][wiki-continuous-integration].
+Of all of the configurable components of `basic_project`, the continuous integration component is
+probably both the most important one for you to configure, and also the one that needs the most
+changing. It is very unlikely that the current, example configuration is a configuration that suits
+your needs.
+
+Please read the [configuring `basic_project` continuous integration page][basic-project-configure-ci]
+for details on how to do this.
 
 ## Docker images
 
-TODO
+Cirrus CI relies upon [Docker][docker-intro] images for Linux and Windows testing. As such,
+`basic_project` ships with its own Docker images, which have broad support for all of the
+aforementioned tools.
+
+`basic_project` currently only supports Linux Docker images: this is expected to change in the
+immediate future, as lacking Windows Docker images is _the_ blocker for confirming that MSVC and
+MSYS2 support is functional, and for adding extended support for Windows development.
 
 # Default third-party libraries
 
-TODO
+By default, the Conan configuration file will pull and install range-v3, Boost, and doctest. More
+information on how to configure this can be found [here][basic-project-conanfile].
 
-[AddressSanitizer]:https://clang.llvm.org/docs/AddressSanitizer.html
-[buildsystem]: https://en.wikipedia.org/wiki/Build_automation
-[checks]: https://cjdb.com.au/404
-[ControlFlowIntegrity]: https://clang.llvm.org/docs/ControlFlowIntegrity.html
-[clang-cl]: https://clang.llvm.org/docs/UsersManual.html#clang-cl
-[clang-format]: https://clang.llvm.org/docs/ClangFormat.html
-[clang-tidy]: https://clang.llvm.org/extra/clang-tidy/
-[CMake]: https://cmake.org/
-[Conan]: https://docs.conan.io/en/latest/introduction.html
-[DataFlowSanitizer]: https://clang.llvm.org/docs/DataFlowSanitizer.html
-[install-conan]: https://docs.conan.io/en/latest/installation.html
-[gcov]: https://gcc.gnu.org/onlinedocs/gcc/Gcov.html
-[gold]: https://en.wikipedia.org/wiki/Gold_(linker)
-[hook]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
-[LeakSanitizer]: https://clang.llvm.org/docs/LeakSanitizer.html
-[lld]: https://lld.llvm.org/
-[llvmsbcc]: https://clang.llvm.org/docs/SourceBasedCodeCoverage.html
-[lto]: https://llvm.org/docs/LinkTimeOptimization.html
-[MemorySanitizer]: https://clang.llvm.org/docs/MemorySanitizer.html
-[MSYS2]: https://www.msys2.org/
-[MSVC]: https://visualstudio.microsoft.com/
-[origin]: https://clang.llvm.org/docs/MemorySanitizer.html#origin-tracking
-[pacman]: https://en.wikipedia.org/wiki/Package_manager
-[pthread]: https://en.wikipedia.org/wiki/POSIX_Threads
-[seh]: https://en.wikipedia.org/wiki/Microsoft-specific_exception_handling_mechanisms#SEH
-[SafeStack]: https://clang.llvm.org/docs/SafeStack.html
-[ShadowCallStack]: https://clang.llvm.org/docs/ShadowCallStack.html
-[ThreadSanitizer]: https://clang.llvm.org/docs/ThreadSanitizer.html
-[UndefinedBehaviorSanitizer]: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
-[wws]: https://cjdb.com.au/404
+[basic-project-clang-format]:   https://www.cjdb.com.au/404.html
+[basic-project-clang-tidy]:     https://www.cjdb.com.au/404.html
+[basic-project-conanfile]:      https://www.cjdb.com.au/404.html
+[basic-project-conan-profiles]: https://www.cjdb.com.au/404.html
+[basic-project-configure-ci]:   https://www.cjdb.com.au/404.html
+[basic-project-options]:        https://www.cjdb.com.au/404.html
+[basic-project-sanitisers]:     https://www.cjdb.com.au/404.html
+
+[cirrus-intro]: https://cirrus-ci.org/
+
+[cmake-intro]: https://cmake.org
+
+[conan-introduction]: https://docs.conan.io/en/latest/introduction.html
+[conan-install]:      https://docs.conan.io/en/latest/installation.html
+
+[docker-intro]: https://docs.docker.com/get-started/
+
+[gnu-gcov]: https://gcc.gnu.org/onlinedocs/gcc/Gcov.html
+
+[git-hook]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
+
+[llvm-clang-cl]:                   https://clang.llvm.org/docs/UsersManual.html#clang-cl
+[llvm-clang-format]:               https://clang.llvm.org/docs/ClangFormat.html
+[llvm-clang-tidy]:                 https://clang.llvm.org/extra/clang-tidy/
+[llvm-lld]:                        https://lld.llvm.org
+[llvm-source-based-code-coverage]: https://clang.llvm.org/docs/SourceBasedCodeCoverage.html
+[llvm-lto]:                        https://llvm.org/docs/LinkTimeOptimization.html
+[llvm-origin]:                     https://clang.llvm.org/docs/MemorySanitizer.html#origin-tracking
+
+[MSYS2]: https://www.msys2.org
+[MSVC]: https://visualstudio.microsoft.com
+
+[sanitizer-address]:          https://clang.llvm.org/docs/AddressSanitizer.html
+[sanitizer-control-flow]:     https://clang.llvm.org/docs/ControlFlowIntegrity.html
+[sanitizer-coverage]:         https://clang.llvm.org/docs/SanitizerCoverage.html
+[sanitizer-data-flow]:        https://clang.llvm.org/docs/DataFlowSanitizer.html
+[sanitizer-leak]:             https://clang.llvm.org/docs/LeakSanitizer.html
+[sanitizer-memory]:           https://clang.llvm.org/docs/MemorySanitizer.html
+[sanitizer-safe-stack]:       https://clang.llvm.org/docs/SafeStack.html
+[sanitizer-shadow-call-stack]:https://clang.llvm.org/docs/ShadowCallStack.html
+[sanitizer-thread]:           https://clang.llvm.org/docs/ThreadSanitizer.html
+[sanitizer-undefined]:        https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
+
+[wiki-build-system]:          https://en.wikipedia.org/wiki/Build_automation
+[wiki-continuous-integration]:https://en.wikipedia.org/wiki/Continuous_integration
+[wiki-gold]:                  https://en.wikipedia.org/wiki/Gold_(linker)
+[wiki-pacman]:                https://en.wikipedia.org/wiki/Package_manager
+[wiki-pthread]:               https://en.wikipedia.org/wiki/POSIX_Threads
+[wiki-seh]:                   https://en.wikipedia.org/wiki/Microsoft-specific_exception_handling_mechanisms#SEH
