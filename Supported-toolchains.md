@@ -47,75 +47,75 @@ they support.
    </tr>
    <tr>
       <td>GCC 5</td>
-      <td>Yes</td>
-      <td>No</td>
-      <td>No</td>
+      <td>✔️</td>
+      <td>❌</td>
+      <td>❌</td>
    </tr>
    <tr>
       <td>GCC 6</td>
-      <td>Yes</td>
-      <td>No</td>
-      <td>No</td>
+      <td>✔️</td>
+      <td>❌</td>
+      <td>❌</td>
    </tr>
    <tr>
       <td>GCC 7</td>
-      <td>Yes</td>
-      <td>No</td>
-      <td>No</td>
+      <td>✔️</td>
+      <td>❌</td>
+      <td>❌</td>
    </tr>
    <tr>
       <td>GCC 8</td>
-      <td>Yes</td>
-      <td>No</td>
-      <td>No</td>
+      <td>✔️</td>
+      <td>❌</td>
+      <td>❌</td>
    </tr>
    <tr>
       <td>Clang 4</td>
-      <td>Yes</td>
+      <td>✔️</td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
    </tr>
    <tr>
       <td>Clang 5</td>
-      <td>Yes</td>
+      <td>✔️</td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
    </tr>
    <tr>
       <td>Clang 6</td>
-      <td>Yes</td>
+      <td>✔️</td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
    </tr>
    <tr>
       <td>Clang 7</td>
-      <td>Yes</td>
+      <td>✔️</td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
    </tr>
    <tr>
       <td>Clang 8</td>
-      <td>Yes</td>
+      <td>✔️</td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
       <td>Requires <a href="https://libcxxabi.llvm.org/">libc++abi</a></td>
    </tr>
    <tr>
-      <td>MSVC 2017</td><td>No</td><td>No</td><td>No</td>
+      <td>MSVC 2017</td><td>❌</td><td>❌</td><td>❌</td>
    </tr>
    <tr>
-      <td>MSVC 2019</td><td>No</td><td>No</td><td>No</td>
+      <td>MSVC 2019</td><td>❌</td><td>❌</td><td>❌</td>
    </tr>
    <tr>
-      <td>MSYS2 GCC 5</td><td>Yes</td><td>No</td><td>No</td>
+      <td>MSYS2 GCC 5</td><td>✔️</td><td>❌</td><td>❌</td>
    </tr>
    <tr>
-      <td>MSYS2 GCC 6</td><td>Yes</td><td>No</td><td>No</td>
+      <td>MSYS2 GCC 6</td><td>✔️</td><td>❌</td><td>❌</td>
    </tr>
    <tr>
-      <td>MSYS2 GCC 7</td><td>Yes</td><td>No</td><td>No</td>
+      <td>MSYS2 GCC 7</td><td>✔️</td><td>❌</td><td>❌</td>
    </tr>
    <tr>
-      <td>MSYS2 GCC 8</td><td>Yes</td><td>No</td><td>No</td>
+      <td>MSYS2 GCC 8</td><td>✔️</td><td>❌</td><td>❌</td>
    </tr>
 </table>
 
