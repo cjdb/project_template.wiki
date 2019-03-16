@@ -1,33 +1,33 @@
 `basic_project` supports many toolchains. This page goes lists all of the supported toolchains and
 their periphery at a high level. More details can be found on individual pages.
 
-1. Package manager
-2. Build system
-3. Compilers and Standard Libraries
-   1. MSVC
-   2. MSYS2
-   3. clang-cl
-4. Linkers
-5. Code coverage
-6. Compile-time analysis
-   1. Static analysis
-   2. Linting
-7. Run-time analysis
-8. Code formatting
-9. Continuous integration
-   1. Docker images
-10. Default third-party libraries
+1. [Package manager][toc-pacman]
+2. [Build system][toc-build-system]
+3. [Compilers and Standard Libraries][toc-compilers]
+   1. [MSVC][toc-msvc]
+   2. [MSYS2][toc-msys2]
+   3. [clang-cl][toc-clang-cl]
+4. [Linkers][toc-linkers]
+5. [Code coverage][toc-code-coverage]
+6. [Compile-time analysis][toc-compile-time-analysis]
+   1. [Static analysis][toc-static-analysis]
+   2. [Linting][toc-linting]
+7. [Run-time analysis][toc-clang-tidy]
+8. [Code formatting][toc-run-time-analysis]
+9. [Continuous integration][toc-code-formatting]
+   1. [Docker images][toc-continuous-integration]
+10. [Default third-party libraries][toc-third-party-libraries]
 
 # Package manager
 
-`basic_project` uses [Conan] as its [package manager][pacman]. Conan provides documentation on [how
-it can be installed][install-conan].
+`basic_project` uses [Conan][conan-intro] as its [package manager][wiki-pacman]. Conan provides
+documentation on [how it can be installed][conan-install].
 
 # Build system
 
 `basic_project` uses [CMake][cmake-intro] version at least 3.13 as a [build system][wiki-build-system]
-generator. Kitware publish the [latest release] of CMake on their website for downloading, or you
-can install the latest version of CMake using Python's package manager, pip:
+generator. Kitware publish the [latest release][cmake-install] of CMake on their website for
+downloading, or you can install the latest version of CMake using Python's package manager, pip:
 
 ```bash
 python3 -m pip install cmake --user
@@ -151,9 +151,9 @@ versions of MSVC also support LTO.
 
 `basic_project` supports three forms of code coverage:
 
-* [gcov][gnu-gcov] (GCC and LLVM)
-* [SanitizerCoverage][sanitizer-coverage] (LLVM only)
-* LLVM [source-based code coverage][llvmsbcc] (LLVM only)
+* [GNU gcov][gnu-gcov] (GCC and LLVM)
+* [LLVM SanitizerCoverage][sanitizer-coverage] (LLVM only)
+* [LLVM source-based code coverage][llvm-source-based-code-coverage] (LLVM only)
 
 The [`basic_project` options page][basic-project-options] details how to enable and disable code
 coverage.
@@ -241,10 +241,11 @@ information on how to configure this can be found [here][basic-project-conanfile
 
 [cirrus-intro]: https://cirrus-ci.org/
 
-[cmake-intro]: https://cmake.org
+[cmake-intro]:   https://cmake.org
+[cmake-install]: https://cmake.org/download/
 
-[conan-introduction]: https://docs.conan.io/en/latest/introduction.html
-[conan-install]:      https://docs.conan.io/en/latest/installation.html
+[conan-intro]:   https://docs.conan.io/en/latest/introduction.html
+[conan-install]: https://docs.conan.io/en/latest/installation.html
 
 [docker-intro]: https://docs.docker.com/get-started/
 
@@ -273,6 +274,24 @@ information on how to configure this can be found [here][basic-project-conanfile
 [sanitizer-shadow-call-stack]:https://clang.llvm.org/docs/ShadowCallStack.html
 [sanitizer-thread]:           https://clang.llvm.org/docs/ThreadSanitizer.html
 [sanitizer-undefined]:        https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
+
+[toc-pacman]:                https://github.com/cjdb/basic_project/wiki/Supported-toolchains#package-manager
+[toc-build-system]:          https://github.com/cjdb/basic_project/wiki/Supported-toolchains#build-system
+[toc-compilers]:             https://github.com/cjdb/basic_project/wiki/Supported-toolchains#compilers-and-standard-libraries
+[toc-msvc]:                  https://github.com/cjdb/basic_project/wiki/Supported-toolchains#msvc
+[toc-msys2]:                 https://github.com/cjdb/basic_project/wiki/Supported-toolchains#msys2
+[toc-clang-cl]:              https://github.com/cjdb/basic_project/wiki/Supported-toolchains#clang-cl
+[toc-linkers]:               https://github.com/cjdb/basic_project/wiki/Supported-toolchains#linkers
+[toc-code-coverage]:         https://github.com/cjdb/basic_project/wiki/Supported-toolchains#code-coverage
+[toc-compile-time-analysis]: https://github.com/cjdb/basic_project/wiki/Supported-toolchains#compile-time-analysis
+[toc-static-analysis]:       https://github.com/cjdb/basic_project/wiki/Supported-toolchains#static-analysis
+[toc-linting]:               https://github.com/cjdb/basic_project/wiki/Supported-toolchains#linting
+[toc-clang-tidy]:            https://github.com/cjdb/basic_project/wiki/Supported-toolchains#clang-tidy
+[toc-run-time-analysis]:     https://github.com/cjdb/basic_project/wiki/Supported-toolchains#run-time-analysis
+[toc-code-formatting]:       https://github.com/cjdb/basic_project/wiki/Supported-toolchains#code-formatting
+[toc-continuous-integration]:https://github.com/cjdb/basic_project/wiki/Supported-toolchains#continuous-integration
+[toc-docker-images]:         https://github.com/cjdb/basic_project/wiki/Supported-toolchains#docker-images
+[toc-third-party-libraries]: https://github.com/cjdb/basic_project/wiki/Supported-toolchains#default-third-party-libraries
 
 [wiki-build-system]:          https://en.wikipedia.org/wiki/Build_automation
 [wiki-continuous-integration]:https://en.wikipedia.org/wiki/Continuous_integration
