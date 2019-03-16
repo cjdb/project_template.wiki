@@ -85,7 +85,8 @@ cmake path/to/basic_project                                \
 
 Some sanitisers are incompatible with others. The table below documents which sanitisers can be
 enabled with others. The ✔️ indicates 'compatible', the ❌ indicates 'incompatible', and the 🤷
-indicates 'not yet tested'.
+indicates 'not yet tested'. This table uses `Memory` to indicate both the `Memory` option and the
+`MemoryWithOrigins` option.
 
 <table>
    <tr>
@@ -93,7 +94,6 @@ indicates 'not yet tested'.
       <th>Address</th>
       <th>Thread</th>
       <th>Memory</th>
-      <th>MemoryWithOrigins</th>
       <th>Undefined</th>
       <th>DataFlow</th>
       <th>Leak</th>
@@ -104,7 +104,6 @@ indicates 'not yet tested'.
    <tr>
       <th>Address</th>
       <th>-</th>
-      <th>❌</th>
       <th>❌</th>
       <th>❌</th>
       <th>✔️</th>
@@ -118,117 +117,96 @@ indicates 'not yet tested'.
       <th>Thread</th>
       <th>❌</th>
       <th>-</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>❌</th>
+      <th>✔️</th>
+      <th>❌</th>
+      <th>❌</th>
    </tr>
    <tr>
       <th>Memory</th>
       <th>❌</th>
-      <th>🤷</th>
-      <th>-</th>
-      <th>❌</th>
-      <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
-   </tr>
-   <tr>
-      <th>MemoryWithOrigins</th>
-      <th>❌</th>
-      <th>🤷</th>
       <th>❌</th>
       <th>-</th>
       <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
       <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>❌</th>
    </tr>
    <tr>
       <th>Undefined</th>
       <th>✔️</th>
-      <th>🤷</th>
       <th>✔️</th>
       <th>✔️</th>
       <th>-</th>
-      <th>🤷</th>
       <th>✔️</th>
       <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
    </tr>
    <tr>
       <th>DataFlow</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
       <th>-</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
    </tr>
    <tr>
       <th>Leak</th>
       <th>❌</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
+      <th>❌</th>
       <th>✔️</th>
-      <th>🤷</th>
+      <th>✔️</th>
       <th>-</th>
       <th>✔️</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
+      <th>❌</th>
    </tr>
    <tr>
       <th>ControlFlowIntegrity</th>
       <th>✔️</th>
-      <th>🤷</th>
       <th>✔️</th>
       <th>✔️</th>
       <th>✔️</th>
-      <th>🤷</th>
+      <th>✔️</th>
       <th>✔️</th>
       <th>-</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>✔️</th>
+      <th>✔️</th>
    </tr>
    <tr>
       <th>ShadowCallStack</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
+      <th>❌</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>❌</th>
+      <th>✔️</th>
       <th>-</th>
-      <th>🤷</th>
+      <th>❌</th>
    </tr>
    <tr>
       <th>SafeStack</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
-      <th>🤷</th>
+      <th>❌</th>
+      <th>❌</th>
+      <th>❌</th>
+      <th>✔️</th>
+      <th>✔️</th>
+      <th>❌</th>
+      <th>✔️</th>
+      <th>❌</th>
       <th>-</th>
    </tr>
 </table>
