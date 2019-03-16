@@ -3,12 +3,10 @@ options can be found in `cmake/basic_project-options.cmake`.
 
 # Changing the project name
 
-**
-`basic_project` uses `${PROJECT_NAME}_` to prefix all of its command-line options. This page will
+**`basic_project` uses `${PROJECT_NAME}_` to prefix all of its command-line options. This page will
 use the term `basic_project` as a substitute for _your_ project's name in every command-line option.
 Unless your project is also called `basic_project`, you should change this to the name of your
-project.
-**
+project.**
 
 Since CMake can't magically know the name of your project, it requires a bit of input from you. In
 the top-level `CMakeLists.txt` file, you'll see a line reading:
