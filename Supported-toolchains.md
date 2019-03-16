@@ -43,7 +43,7 @@ they support.
       <th>Compiler</th>
       <th><a href="https://gcc.gnu.org/onlinedocs/libstdc++/faq.html#faq.what">libstdc++-6</a></th>
       <th><a href="https://libcxx.llvm.org/">libc++</a></th>
-      <th><a href="https://libcxx.llvm.org/">libc++</a> instrumented with MemorySanitizer</th>
+      <th><a href="https://libcxx.llvm.org/">libc++</a> with MemorySanitizer</th>
    </tr>
    <tr>
       <td>GCC 5</td>
