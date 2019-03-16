@@ -236,7 +236,7 @@ information on how to configure this can be found [here][basic-project-conanfile
 [basic-project-conanfile]:      https://www.cjdb.com.au/404.html
 [basic-project-conan-profiles]: https://www.cjdb.com.au/404.html
 [basic-project-configure-ci]:   https://www.cjdb.com.au/404.html
-[basic-project-options]:        https://www.cjdb.com.au/404.html
+[basic-project-options]:        https://github.com/cjdb/basic_project/wiki/basic_project-CMake-Options
 [basic-project-sanitisers]:     https://www.cjdb.com.au/404.html
 
 [cirrus-intro]: https://cirrus-ci.org/
