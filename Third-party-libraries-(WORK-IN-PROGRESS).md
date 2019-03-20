@@ -1,5 +1,3 @@
-# WORK IN PROGRESS
-
 An important part of `basic_project` is to offer support for easily adding third-party libraries to
 your project.
 
