@@ -194,7 +194,7 @@ If you are unsure about when to enable or disable buffer overflow protection, co
 `add_sunshine_tracker_X` builds with all sanitsers specified by
 `SUNSHINE_TRACKER_REQUIRED_SANITIZERS` and `SUNSHINE_TRACKER_OPTIONAL_SANITIZERS`.
 
-The [`basic_project` sanitisers documentation] covers this in more detail.
+The [`basic_project` sanitisers documentation][basic-project-sanitizers] covers this in more detail.
 
 #### Code coverage
 
