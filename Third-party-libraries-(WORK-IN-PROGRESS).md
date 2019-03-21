@@ -5,9 +5,7 @@ your project.
 
 By default, `basic_project` supports:
 
-* range-v3 (v1.0-beta)
-* doctest (v2.2.0)
-* Boost (v1.69.0)
+* [range-v3][github-range-v3] (v1.0-beta)
 
 # Adding third-party libraries
 
@@ -59,3 +57,6 @@ To remove a package, you can follow this process.
 
 [bintray-conan]: https://bintray.com/conan/conan-center
 [bintray-ctre]: https://bintray.com/hanickadot/ctre/CTRE%3Actre
+
+[github-doctest]: https://github.com/onqtam/doctest
+[github-range-v3]: https://github.com/ericniebler/range-v3/tree/v1.0-beta
