@@ -5,6 +5,7 @@ your project.
 
 By default, `basic_project` supports:
 
+* [doctest][github-doctest] (v2.2.0)
 * [range-v3][github-range-v3] (v1.0-beta)
 
 # Adding third-party libraries
