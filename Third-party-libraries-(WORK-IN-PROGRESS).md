@@ -6,8 +6,8 @@ your project.
 By default, `basic_project` supports:
 
 * [doctest][github-doctest] (v2.2.0)
+* [Guideline Support Library][github-gsl]
 * [range-v3][github-range-v3] (v1.0-beta)
-* [Guideline Support Library][https://github.com/Microsoft/GSL]
 
 # Adding third-party libraries
 
@@ -61,4 +61,5 @@ To remove a package, you can follow this process.
 [bintray-ctre]: https://bintray.com/hanickadot/ctre/CTRE%3Actre
 
 [github-doctest]: https://github.com/onqtam/doctest
+[github-gsl]: https://github.com/Microsoft/GSL
 [github-range-v3]: https://github.com/ericniebler/range-v3/tree/v1.0-beta
