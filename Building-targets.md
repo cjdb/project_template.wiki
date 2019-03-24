@@ -20,14 +20,44 @@ with the same custom peripheral functionality. `add_sunshine_tracker_test` calls
 
 ## Interface
 
-The interface for all three is the same.
+The interface for all three is the same. We use EBNF syntax to define function usage. That is:
+
+* `[x]` indicates zero or one occurrence of `x`
+* `{x}` indicates one or more repetitions of `x`
+* `x|y` indicates "choose exactly one of `x` or `y`".
 
 ```bash
 add_${PROJECT_NAME}_X(
-   FILENAME filename                   # Required
-   PUBLIC_LINKAGE public-targets       # Optional, list
-   INTERFACE_LINKAGE interface-targets # Optional, list
-   PRIVATE_LINKAGE private-targets     # Optional, list
+   FILENAME filename
+   [LIBRARY_TYPE STATIC|SHARED|MODULE|OBJECT]
+
+   [PRIVATE_PREFIX_INCLUDE {include-directories}]
+   [INTERFACE_PREFIX_INCLUDE {include-directories}]
+   [PUBLIC_PREFIX_INCLUDE {include-directories}]
+
+   [PRIVATE_INCLUDE {include-directories}]
+   [INTERFACE_INCLUDE {include-directories}]
+   [PUBLIC_INCLUDE {include-directories}]
+
+   [PRIVATE_COMPILER_DEFINITIONS {macros}]
+   [INTERFACE_COMPILER_DEFINITIONS {macros}]
+   [PUBLIC_COMPILER_DEFINITIONS {macros}]
+
+   [PRIVATE_PREFIX_COMPILER_OPTIONS {compiler-options}]
+   [INTERFACE_PREFIX_COMPILER_OPTIONS {compiler-options}]
+   [PUBLIC_PREFIX_COMPILER_OPTIONS {compiler-options}]
+
+   [PRIVATE_COMPILER_OPTIONS {compiler-options}]
+   [INTERFACE_COMPILER_OPTIONS {compiler-options}]
+   [PUBLIC_COMPILER_OPTIONS {compiler-options}]
+
+   [PRIVATE_COMPILER_FEATURES {cmake-compiler-features}]
+   [INTERFACE_COMPILER_FEATURES {cmake-compiler-features}]
+   [PUBLIC_COMPILER_FEATURES {cmake-compiler-features}]
+
+   [PRIVATE_LINKAGE {targets}]
+   [INTERFACE_LINKAGE {targets}]
+   [PUBLIC_LINKAGE {targets}]
 )
 ```
 
@@ -38,31 +68,81 @@ FILENAME filename
 Specifies the file to compile.
 
 ```
-PUBLIC_LINKAGE public-targets
+[LIBRARY_TYPE STATIC|SHARED|MODULE|OBJECT]
+```
+
+**Note: this option is only consumed by `add_sunshine_tracker_library`.**
+
+Determines the kind of library that is being built. See the [CMake documentation for normal
+libraries][cmake-add-library-normal-libraries] and the [CMake documentation for object
+libraries][cmake-add-library-object-libraries].
+
+```
+[PRIVATE_PREFIX_INCLUDE {include-directories}]
+[INTERFACE_PREFIX_INCLUDE {include-directories}]
+[PUBLIC_PREFIX_INCLUDE {include-directories}]
+
+[PRIVATE_INCLUDE {include-directories}]
+[INTERFACE_INCLUDE {include-directories}]
+[PUBLIC_INCLUDE {include-directories}]
+```
+
+Specifies a list of directories to be considered as include directories for the target. The
+top-level `include/` is always an include directory. `<SCOPE>_PREFIX_INCLUDE` will add a list of
+include directories to the _before_ the top-level `include/`; `<SCOPE>_INCLUDE` will add a list of
+directories _after_ `include/`.
+
+The order of inclusion is always processed as public, private, interface. For more information,
+please see the [CMake documentation for `target_include_directories`][cmake-target-include-directories].
+
+```
+[PRIVATE_COMPILER_DEFINITIONS {macros}]
+[INTERFACE_COMPILER_DEFINITIONS {macros}]
+[PUBLIC_COMPILER_DEFINITIONS {macros}]
+```
+
+Specifies a list of macros to be defined when building the target.
+
+The order of definitions is always processed as public, private, interface. For more information,
+please see the [CMake documentation for `target_compile_definitions`][cmake-target-compile-definitions].
+
+```
+[PRIVATE_PREFIX_COMPILER_OPTIONS {compiler-options}]
+[INTERFACE_PREFIX_COMPILER_OPTIONS {compiler-options}]
+[PUBLIC_PREFIX_COMPILER_OPTIONS {compiler-options}]
+
+[PRIVATE_COMPILER_OPTIONS {compiler-options}]
+[INTERFACE_COMPILER_OPTIONS {compiler-options}]
+[PUBLIC_COMPILER_OPTIONS {compiler-options}]
+```
+
+Specifies a list of compiler options to turn on when compiling the target. There are a [list of
+default build options][relative-default-build-options]. `<SCOPE>_PREFIX_COMPILER_OPTIONS` will add
+a list of options _before_ the default list of options; `<SCOPE>_COMPILER_OPTIONS` will add a list
+of options _after_ the default list of options.
+
+For more information, please see the [CMake documentation for
+`target_compile_options`][cmake-target-compile-options].
+
+```
+[PRIVATE_COMPILER_FEATURES {cmake-compiler-features}]
+[INTERFACE_COMPILER_FEATURES {cmake-compiler-features}]
+[PUBLIC_COMPILER_FEATURES {cmake-compiler-features}]
+```
+
+Specifies a list of [CMake compiler features][cmake-target-compile-features] to enable when
+compiling the target.
+
+```
+[PRIVATE_LINKAGE {targets}]
+[INTERFACE_LINKAGE {targets}]
+[PUBLIC_LINKAGE {targets}]
 ```
 
 Specifies a list of targets to link. This can either be a target name from your project, or an
 external project's name.
 
-Libraries linked as if by using [`PUBLIC`][cmake-target-link-libraries].
-
-```
-INTERFACE_LINAGE interface-targets
-```
-
-Specifies a list of targets to link. This can either be a target name from your project, or an
-external project's name.
-
-Libraries linked as if by using [`INTERFACE`][cmake-target-link-libraries].
-
-```
-PRIVATE_LINKAGE private-targets
-```
-
-Specifies a list of targets to link. This can either be a target name from your project, or an
-external project's name.
-
-Libraries linked as if by using [`PRIVATE`][cmake-target-link-libraries].
+For more information, see the [CMake documentation for `target_link_libraries`][cmake-target-link-libraries].
 
 ## Result
 
@@ -210,11 +290,18 @@ articulates why [visibility support is important][gcc-visibility-support]. LLVM 
 ### Macros
 
 As `basic_project` ships with `range-v3/v1.0-beta`, targets are compiled as if
-`#define RANGES_DEEP_STL_INTEGRATION 1` is present in the code.
+`#define RANGES_DEEP_STL_INTEGRATION 1` is present in the code. As this is a package-dependent
+definition, it is defined in `cmake/basic_project-packages.cmake`.
 
 [basic-project-code-coverage]: https://www.cjdb.com.au/404.html
 [basic-project-sanitizers]: https://www.cjdb.com.au/404.html
 
+[cmake-add-library-normal-libraries]: https://cmake.org/cmake/help/latest/command/add_library.html#normal-libraries
+[cmake-add-library-object-libraries]: https://cmake.org/cmake/help/latest/command/add_library.html#object-libraries
+[cmake-target-compile-definitions]: https://cmake.org/cmake/help/latest/command/target_compile_definitions.html
+[cmake-target-compile-features]: https://cmake.org/cmake/help/latest/command/target_compile_features.html
+[cmake-target-compile-options]: https://cmake.org/cmake/help/latest/command/target_compile_options.html
+[cmake-target-include-directories]: https://cmake.org/cmake/help/latest/command/target_include_directories.html
 [cmake-target-link-libraries]: https://cmake.org/cmake/help/v3.0/command/target_link_libraries.html
 
 [gcc-5-instrumentation]: https://gcc.gnu.org/onlinedocs/gcc-5.5.0/gcc/Instrumentation-Options.html
